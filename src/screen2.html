@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Munch – Recipes</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.orb-1 { width: 800px; height: 800px; background: #4A7C59; opacity: 0.11; top: -200px; left: -200px; }
+.orb-2 { width: 500px; height: 500px; background: #4A7C59; opacity: 0.07; bottom: 500px; right: -100px; }
+
+.app-body {
+  width: 100%; height: 100%;
+  background: var(--sage-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: 72px 28px 18px;
+  flex-shrink: 0;
+}
+.app-header-title { font-size: 28px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; }
+.app-header-sub { font-size: 15px; color: var(--text-mid); margin-bottom: 14px; }
+
+.match-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(74,124,89,0.1);
+  border: 1px solid rgba(74,124,89,0.2);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.section-lbl {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dark);
+  padding: 16px 28px 12px;
+  flex-shrink: 0;
+}
+
+.recipe-list {
+  flex: 1;
+  overflow: hidden;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recipe-row {
+  background: white;
+  border-radius: 18px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+}
+
+.recipe-thumb {
+  width: 88px; height: 88px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.recipe-info {
+  padding: 14px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.recipe-name { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+.recipe-meta { font-size: 12px; color: var(--text-mid); margin-bottom: 6px; }
+
+.recipe-match {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 100px;
+}
+.match-full { background: rgba(74,124,89,0.1); color: var(--green); }
+.match-high { background: rgba(74,124,89,0.07); color: #5A8A6A; }
+</style>
+</head>
+<body>
+<div class="screenshot">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="text-section">
+    <div class="badge">• Pantry-First Recipes</div>
+    <div class="headline">Cook What<br>You Already<br><span class="accent">Have.</span></div>
+    <div class="subtitle">No grocery run. No waste.<br>Munch builds recipes from your fridge.</div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="phone-wrap">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="app-body">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">
+              <svg width="20" height="14" viewBox="0 0 20 14" fill="#1A1A1A"><rect x="0" y="4" width="3" height="10" rx="1"/><rect x="5" y="2" width="3" height="12" rx="1"/><rect x="10" y="0" width="3" height="14" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1" opacity="0.3"/></svg>
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="#1A1A1A"><path d="M9 2.8C6.3 2.8 3.8 3.9 2 5.8L0 3.8C2.3 1.4 5.5 0 9 0s6.7 1.4 9 3.8L16 5.8C14.2 3.9 11.7 2.8 9 2.8z"/><path d="M9 6.5c-1.7 0-3.2.7-4.3 1.8L3 6.5C4.5 4.8 6.6 3.7 9 3.7s4.5 1.1 6 2.8L13.3 8.3C12.2 7.2 10.7 6.5 9 6.5z"/><circle cx="9" cy="12" r="2"/></svg>
+              <svg width="30" height="15" viewBox="0 0 30 15" fill="none"><rect x="0.5" y="0.5" width="25" height="14" rx="4" stroke="#1A1A1A" stroke-opacity="0.3"/><rect x="1.5" y="1.5" width="21" height="12" rx="3" fill="#1A1A1A"/><path d="M27 5v5a2.5 2.5 0 000-5z" fill="#1A1A1A" opacity="0.4"/></svg>
+            </div>
+          </div>
+
+          <div class="app-header">
+            <div class="app-header-title">🧑‍🍳 From Your Pantry</div>
+            <div class="app-header-sub">14 ingredients scanned · Updated just now</div>
+            <div class="match-chip">✦ 8 full matches · 5 near matches</div>
+          </div>
+
+          <div class="section-lbl">Perfect Matches</div>
+
+          <div class="recipe-list">
+            <div class="recipe-row">
+              <div class="recipe-thumb" style="background:#FFF5F0;">🍝</div>
+              <div class="recipe-info">
+                <div class="recipe-name">Garlic Tomato Pasta</div>
+                <div class="recipe-meta">⏱ 20 min · Italian</div>
+                <div class="recipe-match match-full">✓ 100% match</div>
+              </div>
+            </div>
+            <div class="recipe-row">
+              <div class="recipe-thumb" style="background:#F0F7F2;">🥣</div>
+              <div class="recipe-info">
+                <div class="recipe-name">Veggie Stir-Fry Bowl</div>
+                <div class="recipe-meta">⏱ 15 min · Asian</div>
+                <div class="recipe-match match-full">✓ 100% match</div>
+              </div>
+            </div>
+            <div class="recipe-row">
+              <div class="recipe-thumb" style="background:#FFF8F2;">🍲</div>
+              <div class="recipe-info">
+                <div class="recipe-name">Lentil Carrot Soup</div>
+                <div class="recipe-meta">⏱ 30 min · Comfort</div>
+                <div class="recipe-match match-high">✓ 95% match</div>
+              </div>
+            </div>
+            <div class="recipe-row">
+              <div class="recipe-thumb" style="background:#F5F0FF;">🧆</div>
+              <div class="recipe-info">
+                <div class="recipe-name">Chickpea Shakshuka</div>
+                <div class="recipe-meta">⏱ 25 min · Mediterranean</div>
+                <div class="recipe-match match-high">✓ 92% match</div>
+              </div>
+            </div>
+            <div class="recipe-row">
+              <div class="recipe-thumb" style="background:#FFF8F0;">🍛</div>
+              <div class="recipe-info">
+                <div class="recipe-name">Quick Curry Rice</div>
+                <div class="recipe-meta">⏱ 20 min · Indian</div>
+                <div class="recipe-match match-high">✓ 88% match</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-bar" style="margin-top:auto;">
+            <div class="tab-item active"><div class="tab-icon">🏠</div><span>Home</span></div>
+            <div class="tab-item"><div class="tab-icon">🥫</div><span>Pantry</span></div>
+            <div class="tab-item"><div class="tab-icon">👤</div><span>Profile</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Munch – Saved</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.orb-1 { width: 700px; height: 700px; background: #4A7C59; opacity: 0.10; bottom: 400px; right: -180px; }
+.orb-2 { width: 600px; height: 600px; background: #4A7C59; opacity: 0.08; top: -120px; left: -120px; }
+
+.app-body { width:100%; height:100%; background:var(--sage-bg); display:flex; flex-direction:column; }
+
+.app-header { padding: 70px 28px 16px; flex-shrink:0; }
+.saved-title { font-size:28px; font-weight:900; color:var(--text-dark); margin-bottom:6px; }
+.saved-sub { font-size:14px; color:var(--text-mid); margin-bottom:14px; }
+
+.cat-pills { display:flex; gap:8px; }
+.cat-pill {
+  background: var(--green); color:white;
+  font-size:14px; font-weight:700;
+  padding: 7px 16px; border-radius:100px;
+}
+.cat-pill.off { background:white; color:var(--text-mid); border:1px solid #E5E7EB; }
+
+.saved-grid {
+  flex:1; overflow:hidden;
+  padding:14px 20px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  align-content:start;
+}
+
+.saved-card {
+  background:white; border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06);
+  position:relative;
+}
+.saved-img {
+  height:120px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:56px; position:relative;
+}
+.heart {
+  position:absolute; top:10px; right:10px;
+  width:32px; height:32px;
+  background:rgba(255,255,255,0.9);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.saved-info { padding:12px 14px 14px; }
+.saved-name { font-size:14px; font-weight:700; color:var(--text-dark); margin-bottom:3px; }
+.saved-meta { font-size:11px; color:var(--text-mid); }
+</style>
+</head>
+<body>
+<div class="screenshot">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="text-section">
+    <div class="badge">• Save Your Favorites</div>
+    <div class="headline">Bookmark<br>What You<br><span class="accent">Love.</span></div>
+    <div class="subtitle">Save any recipe with one tap.<br>Your personal cookbook, always ready.</div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="phone-wrap">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="app-body">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <div class="status-icons">
+              <svg width="20" height="14" viewBox="0 0 20 14" fill="#1A1A1A"><rect x="0" y="4" width="3" height="10" rx="1"/><rect x="5" y="2" width="3" height="12" rx="1"/><rect x="10" y="0" width="3" height="14" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1" opacity="0.3"/></svg>
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="#1A1A1A"><path d="M9 2.8C6.3 2.8 3.8 3.9 2 5.8L0 3.8C2.3 1.4 5.5 0 9 0s6.7 1.4 9 3.8L16 5.8C14.2 3.9 11.7 2.8 9 2.8z"/><path d="M9 6.5c-1.7 0-3.2.7-4.3 1.8L3 6.5C4.5 4.8 6.6 3.7 9 3.7s4.5 1.1 6 2.8L13.3 8.3C12.2 7.2 10.7 6.5 9 6.5z"/><circle cx="9" cy="12" r="2"/></svg>
+              <svg width="30" height="15" viewBox="0 0 30 15" fill="none"><rect x="0.5" y="0.5" width="25" height="14" rx="4" stroke="#1A1A1A" stroke-opacity="0.3"/><rect x="1.5" y="1.5" width="21" height="12" rx="3" fill="#1A1A1A"/><path d="M27 5v5a2.5 2.5 0 000-5z" fill="#1A1A1A" opacity="0.4"/></svg>
+            </div>
+          </div>
+
+          <div class="app-header">
+            <div class="saved-title">❤️ Saved Recipes</div>
+            <div class="saved-sub">23 recipes saved · 8 recently added</div>
+            <div class="cat-pills">
+              <div class="cat-pill">All</div>
+              <div class="cat-pill off">Quick</div>
+              <div class="cat-pill off">Asian</div>
+              <div class="cat-pill off">Italian</div>
+            </div>
+          </div>
+
+          <div class="saved-grid">
+            <div class="saved-card">
+              <div class="saved-img" style="background:#FFF5F0;">🍝<div class="heart">❤️</div></div>
+              <div class="saved-info"><div class="saved-name">Garlic Pasta</div><div class="saved-meta">⏱ 20 min · Italian</div></div>
+            </div>
+            <div class="saved-card">
+              <div class="saved-img" style="background:#F0F5FF;">🍜<div class="heart">❤️</div></div>
+              <div class="saved-info"><div class="saved-name">Spicy Ramen</div><div class="saved-meta">⏱ 25 min · Japanese</div></div>
+            </div>
+            <div class="saved-card">
+              <div class="saved-img" style="background:#F0F7F2;">🥗<div class="heart">❤️</div></div>
+              <div class="saved-info"><div class="saved-name">Summer Salad</div><div class="saved-meta">⏱ 10 min · Fresh</div></div>
+            </div>
+            <div class="saved-card">
+              <div class="saved-img" style="background:#FFF8F0;">🍛<div class="heart">❤️</div></div>
+              <div class="saved-info"><div class="saved-name">Butter Chicken</div><div class="saved-meta">⏱ 35 min · Indian</div></div>
+            </div>
+            <div class="saved-card">
+              <div class="saved-img" style="background:#FFF0F0;">🍲<div class="heart" style="font-size:14px;">🤍</div></div>
+              <div class="saved-info"><div class="saved-name">Veggie Soup</div><div class="saved-meta">⏱ 30 min · Comfort</div></div>
+            </div>
+            <div class="saved-card">
+              <div class="saved-img" style="background:#F5F0FF;">🧆<div class="heart" style="font-size:14px;">🤍</div></div>
+              <div class="saved-info"><div class="saved-name">Falafel Bowl</div><div class="saved-meta">⏱ 40 min · Middle East</div></div>
+            </div>
+          </div>
+
+          <div class="tab-bar">
+            <div class="tab-item active"><div class="tab-icon">🏠</div><span>Home</span></div>
+            <div class="tab-item"><div class="tab-icon">🥫</div><span>Pantry</span></div>
+            <div class="tab-item"><div class="tab-icon">👤</div><span>Profile</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

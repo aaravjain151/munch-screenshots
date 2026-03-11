@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Munch – Scan</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Orb placement */
+.orb-1 { width: 700px; height: 700px; background: #4A7C59; opacity: 0.12; top: -180px; right: -120px; }
+.orb-2 { width: 500px; height: 500px; background: #4A7C59; opacity: 0.08; bottom: 400px; left: -120px; }
+
+/* Scan App UI */
+.app-scan {
+  width: 100%; height: 100%;
+  background: #0E1C10;
+  display: flex;
+  flex-direction: column;
+}
+.scan-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 28px 0;
+  flex-shrink: 0;
+}
+.scan-topbar-title { font-size: 24px; font-weight: 700; color: white; }
+.scan-close {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: rgba(255,255,255,0.8);
+}
+.viewfinder-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 28px;
+  position: relative;
+}
+.viewfinder {
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #162518, #0E1C10);
+  position: relative;
+  overflow: visible;
+}
+/* Corner brackets */
+.corner {
+  position: absolute;
+  width: 44px; height: 44px;
+  border-color: #4A7C59;
+  border-style: solid;
+  border-width: 0;
+}
+.corner.tl { top: 20px; left: 20px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 8px; }
+.corner.tr { top: 20px; right: 20px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 8px; }
+.corner.bl { bottom: 20px; left: 20px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 8px; }
+.corner.br { bottom: 20px; right: 20px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 8px; }
+
+.scan-line {
+  position: absolute;
+  left: 20px; right: 20px;
+  top: 48%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #4A7C59 20%, #6FCF97 50%, #4A7C59 80%, transparent 100%);
+  box-shadow: 0 0 14px rgba(74,124,89,0.8);
+}
+.ingredient-emoji {
+  position: absolute;
+  font-size: 80px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+}
+.e1 { top: 14%; left: 8%; font-size: 72px; }
+.e2 { top: 8%; right: 10%; font-size: 76px; }
+.e3 { bottom: 28%; left: 5%; font-size: 66px; }
+.e4 { bottom: 14%; right: 8%; font-size: 62px; }
+.e5 { top: 42%; left: 30%; font-size: 90px; }
+
+.detect-pill {
+  position: absolute;
+  background: rgba(74,124,89,0.92);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 100px;
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.detect-pill::before {
+  content: '';
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: #6FCF97;
+  box-shadow: 0 0 8px #6FCF97;
+  flex-shrink: 0;
+}
+.d1 { top: 22%; left: 6%; }
+.d2 { top: 38%; right: 5%; }
+.d3 { bottom: 32%; left: 12%; }
+.d4 { bottom: 16%; right: 6%; }
+
+.scan-result-bar {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4A7C59;
+  color: white;
+  font-size: 17px;
+  font-weight: 800;
+  padding: 10px 28px;
+  border-radius: 100px;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(74,124,89,0.5);
+}
+
+.scan-bottom {
+  padding: 40px 28px 24px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.scan-bottom-title { font-size: 24px; font-weight: 700; color: white; margin-bottom: 6px; }
+.scan-bottom-sub { font-size: 16px; color: rgba(255,255,255,0.6); margin-bottom: 24px; }
+
+.scan-cta {
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 100px;
+  padding: 20px 44px;
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+</style>
+</head>
+<body>
+<div class="screenshot">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="text-section">
+    <div class="badge">• AI-Powered Scanning</div>
+    <div class="headline">Scan Your<br>Pantry.<br><span class="accent">Instantly.</span></div>
+    <div class="subtitle">Point your camera at any ingredient.<br>Munch recognizes it in seconds.</div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="phone-wrap">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="app-scan">
+          <!-- Status bar -->
+          <div class="status-bar" style="background:transparent;">
+            <span class="status-time" style="color:white;">9:41</span>
+            <div class="status-icons">
+              <svg width="20" height="14" viewBox="0 0 20 14" fill="white"><rect x="0" y="4" width="3" height="10" rx="1"/><rect x="5" y="2" width="3" height="12" rx="1"/><rect x="10" y="0" width="3" height="14" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1" opacity="0.3"/></svg>
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="white"><path d="M9 2.8C6.3 2.8 3.8 3.9 2 5.8L0 3.8C2.3 1.4 5.5 0 9 0s6.7 1.4 9 3.8L16 5.8C14.2 3.9 11.7 2.8 9 2.8z"/><path d="M9 6.5c-1.7 0-3.2.7-4.3 1.8L3 6.5C4.5 4.8 6.6 3.7 9 3.7s4.5 1.1 6 2.8L13.3 8.3C12.2 7.2 10.7 6.5 9 6.5z"/><circle cx="9" cy="12" r="2"/></svg>
+              <svg width="30" height="15" viewBox="0 0 30 15" fill="none"><rect x="0.5" y="0.5" width="25" height="14" rx="4" stroke="rgba(255,255,255,0.4)"/><rect x="1.5" y="1.5" width="21" height="12" rx="3" fill="white"/><path d="M27 5v5a2.5 2.5 0 000-5z" fill="rgba(255,255,255,0.4)"/></svg>
+            </div>
+          </div>
+
+          <div class="scan-topbar">
+            <span class="scan-topbar-title">📸 Scan Pantry</span>
+            <div class="scan-close">✕</div>
+          </div>
+
+          <div class="viewfinder-wrap">
+            <div class="viewfinder">
+              <div class="corner tl"></div>
+              <div class="corner tr"></div>
+              <div class="corner bl"></div>
+              <div class="corner br"></div>
+              <div class="scan-line"></div>
+              <div class="ingredient-emoji e5">🧅</div>
+              <div class="ingredient-emoji e1">🍅</div>
+              <div class="ingredient-emoji e2">🧄</div>
+              <div class="ingredient-emoji e3">🥕</div>
+              <div class="ingredient-emoji e4">🫙</div>
+              <div class="detect-pill d1">Tomato</div>
+              <div class="detect-pill d2">Garlic</div>
+              <div class="detect-pill d3">Carrots</div>
+              <div class="detect-pill d4">Olive Oil</div>
+              <div class="scan-result-bar">✦ Identifying… 4 items found</div>
+            </div>
+          </div>
+
+          <div class="scan-bottom">
+            <div class="scan-bottom-title">AI is analyzing your pantry</div>
+            <div class="scan-bottom-sub">Tap to add more ingredients</div>
+            <div class="scan-cta">🍳 See 12 Recipe Ideas →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
